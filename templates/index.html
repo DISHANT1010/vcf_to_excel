@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCF to Excel</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>VCF to Excel</h1>
+  <p class="lead">Upload a contacts file and download an Excel file with one clean Number column.</p>
+
+  <div class="card">
+    <div id="drop" tabindex="0" role="button" aria-label="Choose a .vcf file">
+      <strong id="dropTitle">Drop your .vcf file here</strong>
+      <span id="dropSub">or click to choose a file</span>
+    </div>
+    <input id="file" type="file" accept=".vcf,.vcard,text/vcard,text/x-vcard" hidden>
+  </div>
+
+  <div class="card">
+    <div class="opts">
+      <label>Country code <input id="cc" type="text" value="91" inputmode="numeric" maxlength="4"></label>
+      <label><input id="dedupe" type="checkbox" checked> Remove duplicate numbers</label>
+    </div>
+    <div class="opts filters">
+      <label><input id="helpOn" type="checkbox" checked> Remove helpline numbers starting with
+        <input id="helpPre" type="text" value="1800" class="wide" aria-label="Helpline prefixes"></label>
+      <label><input id="landOn" type="checkbox" checked> Remove landline numbers starting with
+        <input id="landPre" type="text" value="079, 0261" class="wide" aria-label="Landline prefixes"></label>
+      <label><input id="lenOn" type="checkbox" checked> Remove numbers that are not
+        <input id="maxLen" type="text" value="10" inputmode="numeric" maxlength="2" aria-label="Required digits"> digits (longer or shorter; country code not counted)</label>
+    </div>
+    <p class="note">Name, Phone2 and Email are removed. The leading + and dashes are removed, and 10-digit numbers get the country code (851-199-1259 becomes 918511991259). Separate several prefixes with commas. If a contact's first number is removed, its next number is used.</p>
+    <button id="go" disabled>Convert and download</button>
+    <p id="status" role="status"></p>
+  </div>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
